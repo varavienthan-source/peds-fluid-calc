@@ -86,8 +86,12 @@ exporting it — the UI is generic over the descriptor shape, so no UI code is n
 ## Status
 
 Chapters 1–7 of the handbook are implemented and source-backed. Chapters 8–16
-(CKD, dialysis/RRT, transplant, urolithiasis, tubular disorders, UTI/VUR) did not
-survive the PDF→Google Doc conversion and are pending; see `docs/handbook-status.md`.
+(glomerulonephritis, CKD, dialysis/RRT, transplant, TMA, CAKUT, urolithiasis, tubular
+disorders, UTI/VUR) are pending implementation.
+
+An earlier version of this section said those chapters "did not survive the PDF→Google
+Doc conversion." That was wrong — the conversion is complete; what truncated was the tool
+reading it. See `docs/handbook-status.md`.
 
 ## Disclaimer
 
