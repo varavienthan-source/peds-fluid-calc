@@ -38,15 +38,19 @@ export function pointsFor(input) {
 
   const min = isFinite(input.min) ? input.min : 1;
   const max = isFinite(input.max) ? input.max : min + 100;
-  return [0.25, 0.5, 0.75].map((f) => snap(min + (max - min) * f, input.step, min, max));
+  // The endpoints matter most: clinical branching lives at the edges of the declared
+  // range, and interior quartiles alone can miss an entire warning band. Including min
+  // and max is what makes this a guard rather than a spot check.
+  const pts = [0, 0.25, 0.5, 0.75, 1].map((f) => snap(min + (max - min) * f, input.step, min, max));
+  return [...new Set(pts)];
 }
 
-/** The base value for one input: mid-range, mid-option, or unchecked. */
+/** The base value for one input: mid-range, declared default, or unchecked. */
 function baseValue(input) {
   const pts = pointsFor(input);
   if (input.type === 'checkbox') return false;
   if (input.type === 'select') return input.default !== undefined ? input.default : pts[0];
-  return pts[1];
+  return pts[Math.floor(pts.length / 2)];
 }
 
 /**
