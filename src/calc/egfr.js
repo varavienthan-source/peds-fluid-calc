@@ -43,7 +43,10 @@ export const bedsideSchwartz = {
   id: 'egfr-schwartz',
   category: 'Kidney function',
   title: 'Bedside Schwartz eGFR',
-  source: 'CAPN Handbook 2021, ch.2 (p.14) and ch.5 (p.50) · Schwartz JASN 2009',
+  // The handbook states the formula and nothing more: no age-validity range, and no
+  // neonatal or infant GFR figure anywhere in chapters 1-7. Every age claim below is
+  // therefore attributed to Schwartz 2009, not to the handbook.
+  source: 'Formula: CAPN Handbook 2021, ch.2 (p.14) and ch.5 (p.53) · Age validity: Schwartz JASN 2009',
   formula: 'eGFR = 36.5 × height(cm) / creatinine(µmol/L)',
   inputs: [
     { key: 'height', label: 'Height / length', unit: 'cm', min: 20, max: 220, step: 0.1 },
@@ -64,13 +67,16 @@ export const bedsideSchwartz = {
     const stage = ckdStage(egfr);
     const warnings = [];
     if (v.age !== undefined && v.age !== '') {
-      const age = requireRange(v.age, 0, 30, 'Age', 'age');
+      const age = requireRange(v.age, 0, 25, 'Age', 'age');
       if (age < 1) {
         warnings.push(interpret(LEVEL.DANGER,
-          'Under 1 year of age this equation is not valid. Normal GFR is physiologically low in infancy (~20 mL/min/1.73m² at term birth, rising to adult values by about 2 years) — interpret creatinine against age-specific norms instead.'));
+          'Under 1 year of age this equation does not apply — it was derived in children aged 1–16 (Schwartz 2009). GFR is physiologically low in infancy and rises with postnatal maturation, so interpret creatinine against age-specific norms, or use a measured clearance.'));
       } else if (age >= 18) {
         warnings.push(interpret(LEVEL.WARN,
           'At 18 years and over, prefer CKiD U25 (validated to 25 years) or CKD-EPI 2021 for the transition to adult care.'));
+      } else if (age > 16) {
+        warnings.push(interpret(LEVEL.WARN,
+          'Above 16 years this is outside the age range the equation was derived in (1–16, Schwartz 2009). Prefer CKiD U25, which is validated to 25 years.'));
       }
     }
     if (egfr < 15) {
@@ -94,7 +100,7 @@ export const bedsideSchwartz = {
   considerations: [
     'The handbook gives this equation directly in SI units — no mg/dL conversion is needed when working from a Canadian lab report.',
     'Derived in children with CKD, so it overestimates GFR when kidney function is normal.',
-    'Validated roughly ages 1–16 years. Below 1 year it does not apply; above 18, use CKiD U25 or CKD-EPI.',
+    'Derived and validated in children aged 1–16 years with CKD (Schwartz JASN 2009). The handbook states the formula but gives no age range — that limit comes from the primary paper, not from the handbook. Below 1 year it does not apply; above 16, prefer CKiD U25.',
     'Assumes an enzymatic, IDMS-traceable creatinine assay. Older Jaffe methods read differently and will bias the result.',
     'It assumes steady state. In evolving AKI the creatinine lags behind the true GFR, so eGFR overestimates function — the handbook advises assuming GFR <10 in severe AKI.',
     'Unreliable at extremes of muscle mass: malnutrition, amputation, spina bifida, neurogenic bladder, or severe growth failure. Consider a cystatin C-based estimate or a measured clearance instead.',

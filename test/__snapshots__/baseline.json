@@ -6157,7 +6157,7 @@
       "warnings": [
         {
           "level": "danger",
-          "text": "Under 1 year of age this equation is not valid. Normal GFR is physiologically low in infancy (~20 mL/min/1.73m² at term birth, rising to adult values by about 2 years) — interpret creatinine against age-specific norms instead."
+          "text": "Under 1 year of age this equation does not apply — it was derived in children aged 1–16 (Schwartz 2009). GFR is physiologically low in infancy and rises with postnatal maturation, so interpret creatinine against age-specific norms, or use a measured clearance."
         },
         {
           "level": "danger",
