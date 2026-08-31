@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # The app has no dependencies and no build step. Node is needed only to run
+          # the built-in test runner, and for ES-module syntax detection in .js files.
+          node-version: '22'
+
+      - name: Run tests
+        run: node --test
+
+      - name: Baseline snapshot is committed in sync with the code
+        # gen-baseline.js is deterministic, so regenerating must be a no-op. If this
+        # fails, someone changed behaviour without regenerating the snapshot.
+        run: |
+          node scripts/gen-baseline.js
+          git diff --exit-code test/__snapshots__/baseline.json

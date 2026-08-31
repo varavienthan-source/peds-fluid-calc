@@ -14,6 +14,12 @@ handbook*
 scratch/
 tmp/
 
+# Verbatim handbook fragments held for local review only. The claims ledger in
+# docs/claims/ commits the FACTS — values, units, populations, page citations —
+# which are not copyrightable. The quoted expression they were read from stays
+# out of this public repository.
+claims-quotes/
+
 # Node
 node_modules/
 npm-debug.log*
